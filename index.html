@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socionics Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        input[type="range"] {
+            accent-color: #6366f1;
+            height: 12px;
+            border-radius: 9999px;
+        }
+        .value-display {
+            font-size: 2rem;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: center;
+        }
+        .perc {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+
+<div class="max-w-4xl mx-auto p-8">
+
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-bold">Socionics Test</h1>
+        <p class="mt-4 text-xl text-slate-600 dark:text-slate-400">80 statements • Rate how well each describes you</p>
+        <p class="text-sm text-slate-500 mt-6">0% = Does not describe me at all • 100% = Describes me very well</p>
+    </div>
+
+    <div id="questions-container" class="space-y-12"></div>
+
+    <div class="flex justify-center mt-20">
+        <button onclick="submitTest()" 
+                class="px-20 py-8 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-3xl rounded-3xl shadow-2xl transition-all">
+            Finish Test &amp; See My Socionics Type
+        </button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results-screen" class="hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-14">
+
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold">Your Socionics Type</h2>
+                <div id="socionics-type" class="text-8xl font-black text-indigo-600 dark:text-indigo-400 mt-8 tracking-tighter">XXXX</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-10 text-center mb-16">
+                <div>
+                    <div class="text-sm font-semibold text-slate-500 mb-3">Extraversion / Introversion</div>
+                    <div class="flex justify-center gap-12 items-baseline">
+                        <div class="text-center">
+                            <span id="ei-e" class="perc text-blue-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">E</div>
+                        </div>
+                        <div class="text-4xl text-slate-300">/</div>
+                        <div class="text-center">
+                            <span id="ei-i" class="perc text-indigo-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">I</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-sm font-semibold text-slate-500 mb-3">Sensing / Intuition</div>
+                    <div class="flex justify-center gap-12 items-baseline">
+                        <div class="text-center">
+                            <span id="sn-s" class="perc text-emerald-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">S</div>
+                        </div>
+                        <div class="text-4xl text-slate-300">/</div>
+                        <div class="text-center">
+                            <span id="sn-n" class="perc text-teal-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">N</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-sm font-semibold text-slate-500 mb-3">Logic / Ethics</div>
+                    <div class="flex justify-center gap-12 items-baseline">
+                        <div class="text-center">
+                            <span id="le-l" class="perc text-amber-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">L</div>
+                        </div>
+                        <div class="text-4xl text-slate-300">/</div>
+                        <div class="text-center">
+                            <span id="le-e" class="perc text-orange-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">E</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="text-sm font-semibold text-slate-500 mb-3">Rational / Irrational</div>
+                    <div class="flex justify-center gap-12 items-baseline">
+                        <div class="text-center">
+                            <span id="jp-j" class="perc text-purple-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">j</div>
+                        </div>
+                        <div class="text-4xl text-slate-300">/</div>
+                        <div class="text-center">
+                            <span id="jp-p" class="perc text-fuchsia-600">50</span><span class="text-sm align-super text-slate-400">%</span>
+                            <div class="text-xs text-slate-400">p</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-6 mt-16">
+                <button onclick="copyResults()" class="px-12 py-6 bg-slate-100 dark:bg-slate-800 rounded-3xl font-medium text-xl">📋 Copy Results</button>
+                <button onclick="saveAsImage()" class="px-12 py-6 bg-indigo-600 text-white rounded-3xl font-medium text-xl">📸 Save Image</button>
+            </div>
+
+            <div class="text-center mt-12">
+                <button onclick="restartTest()" class="underline text-slate-500">Retake Test</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 80 balanced Socionics questions
+const questions = [
+    // Extraversion (E) vs Introversion (I)
+    {text: "I feel energized when surrounded by people and activity.", dimension: "EI", direction: "E"},
+    {text: "I prefer quiet time alone to recharge and reflect.", dimension: "EI", direction: "I"},
+    {text: "I enjoy being the center of attention in social settings.", dimension: "EI", direction: "E"},
+    {text: "I think best when I have solitude.", dimension: "EI", direction: "I"},
+    {text: "I am outgoing and talkative in groups.", dimension: "EI", direction: "E"},
+    {text: "I am reserved and prefer deep one-on-one conversations.", dimension: "EI", direction: "I"},
+    {text: "I get bored easily when alone for long periods.", dimension: "EI", direction: "E"},
+    {text: "I need time to process my thoughts before sharing them.", dimension: "EI", direction: "I"},
+    {text: "I like initiating conversations with new people.", dimension: "EI", direction: "E"},
+    {text: "I feel drained after extended social interactions.", dimension: "EI", direction: "I"},
+    {text: "I express my thoughts and feelings openly.", dimension: "EI", direction: "E"},
+    {text: "I keep my inner world mostly private.", dimension: "EI", direction: "I"},
+    {text: "I thrive in lively, fast-paced environments.", dimension: "EI", direction: "E"},
+    {text: "I prefer calm, low-stimulation settings.", dimension: "EI", direction: "I"},
+    {text: "I am comfortable speaking in front of large groups.", dimension: "EI", direction: "E"},
+    {text: "I prefer to observe before participating.", dimension: "EI", direction: "I"},
+    {text: "I seek out social stimulation regularly.", dimension: "EI", direction: "E"},
+    {text: "I value deep, meaningful connections with few people.", dimension: "EI", direction: "I"},
+    {text: "I am quick to engage and interact with others.", dimension: "EI", direction: "E"},
+    {text: "I need significant alone time to feel balanced.", dimension: "EI", direction: "I"},
+
+    // Sensing (S) vs Intuition (N)
+    {text: "I focus on concrete facts, details, and practical realities.", dimension: "SN", direction: "S"},
+    {text: "I focus on patterns, possibilities, and future implications.", dimension: "SN", direction: "N"},
+    {text: "I trust what I can see, hear, and experience directly.", dimension: "SN", direction: "S"},
+    {text: "I enjoy exploring abstract ideas and theories.", dimension: "SN", direction: "N"},
+    {text: "I pay close attention to specific details.", dimension: "SN", direction: "S"},
+    {text: "I see the big picture and underlying connections.", dimension: "SN", direction: "N"},
+    {text: "I prefer hands-on, real-world experience.", dimension: "SN", direction: "S"},
+    {text: "I like imagining what could be possible.", dimension: "SN", direction: "N"},
+    {text: "I remember facts and practical information well.", dimension: "SN", direction: "S"},
+    {text: "I am drawn to innovative and unconventional ideas.", dimension: "SN", direction: "N"},
+    {text: "I value tradition and proven methods.", dimension: "SN", direction: "S"},
+    {text: "I enjoy challenging the status quo with new approaches.", dimension: "SN", direction: "N"},
+    {text: "I am realistic and grounded in the present.", dimension: "SN", direction: "S"},
+    {text: "I follow my intuition and hunches.", dimension: "SN", direction: "N"},
+    {text: "I focus on what is actually happening now.", dimension: "SN", direction: "S"},
+    {text: "I think about how things could improve in the future.", dimension: "SN", direction: "N"},
+    {text: "I trust experience over speculation.", dimension: "SN", direction: "S"},
+    {text: "I enjoy brainstorming creative possibilities.", dimension: "SN", direction: "N"},
+    {text: "I am practical and down-to-earth.", dimension: "SN", direction: "S"},
+    {text: "I notice connections and patterns others miss.", dimension: "SN", direction: "N"},
+
+    // Logic (L) vs Ethics (E)
+    {text: "I make decisions based on logic and objective analysis.", dimension: "LE", direction: "L"},
+    {text: "I make decisions based on values, emotions, and relationships.", dimension: "LE", direction: "E"},
+    {text: "I prioritize truth and fairness over feelings.", dimension: "LE", direction: "L"},
+    {text: "I prioritize harmony and empathy in interactions.", dimension: "LE", direction: "E"},
+    {text: "I am direct and honest, even if it hurts feelings.", dimension: "LE", direction: "L"},
+    {text: "I am tactful and considerate of others' emotions.", dimension: "LE", direction: "E"},
+    {text: "I analyze situations objectively and impersonally.", dimension: "LE", direction: "L"},
+    {text: "I consider how decisions affect people's feelings.", dimension: "LE", direction: "E"},
+    {text: "I value competence and logical consistency.", dimension: "LE", direction: "L"},
+    {text: "I value kindness and emotional support.", dimension: "LE", direction: "E"},
+    {text: "I can be critical when something is illogical.", dimension: "LE", direction: "L"},
+    {text: "I avoid conflict to protect people's feelings.", dimension: "LE", direction: "E"},
+    {text: "I solve problems with clear reasoning.", dimension: "LE", direction: "L"},
+    {text: "I support and encourage others emotionally.", dimension: "LE", direction: "E"},
+    {text: "I am firm and decisive when logic demands it.", dimension: "LE", direction: "L"},
+    {text: "I am gentle and understanding with others.", dimension: "LE", direction: "E"},
+    {text: "I focus on what is fair and reasonable.", dimension: "LE", direction: "L"},
+    {text: "I focus on what is kind and compassionate.", dimension: "LE", direction: "E"},
+    {text: "I like systems and logical structures.", dimension: "LE", direction: "L"},
+    {text: "I like warm, harmonious relationships.", dimension: "LE", direction: "E"},
+
+    // Rational (j) vs Irrational (p)
+    {text: "I like to plan ahead and follow a structured schedule.", dimension: "JP", direction: "j"},
+    {text: "I prefer to keep options open and adapt as I go.", dimension: "JP", direction: "p"},
+    {text: "I feel more comfortable when things are decided.", dimension: "JP", direction: "j"},
+    {text: "I enjoy flexibility and going with the flow.", dimension: "JP", direction: "p"},
+    {text: "I am organized and like to finish tasks promptly.", dimension: "JP", direction: "j"},
+    {text: "I am spontaneous and like to explore new possibilities.", dimension: "JP", direction: "p"},
+    {text: "I prefer clear goals and deadlines.", dimension: "JP", direction: "j"},
+    {text: "I prefer freedom and minimal planning.", dimension: "JP", direction: "p"},
+    {text: "I like to make lists and stick to plans.", dimension: "JP", direction: "j"},
+    {text: "I like to keep things open-ended.", dimension: "JP", direction: "p"},
+    {text: "I am decisive and reach conclusions quickly.", dimension: "JP", direction: "j"},
+    {text: "I like to gather more information before deciding.", dimension: "JP", direction: "p"},
+    {text: "I feel better when plans are settled.", dimension: "JP", direction: "j"},
+    {text: "I feel better when I can change plans easily.", dimension: "JP", direction: "p"},
+    {text: "I value order and predictability.", dimension: "JP", direction: "j"},
+    {text: "I value variety and spontaneity.", dimension: "JP", direction: "p"},
+    {text: "I am good at sticking to deadlines.", dimension: "JP", direction: "j"},
+    {text: "I am good at adapting to last-minute changes.", dimension: "JP", direction: "p"},
+    {text: "I prefer structure in my daily life.", dimension: "JP", direction: "j"},
+    {text: "I prefer freedom from rigid schedules.", dimension: "JP", direction: "p"}
+];
+
+let userAnswers = new Array(80).fill(50);
+
+function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    let html = '';
+
+    questions.forEach((q, i) => {
+        const id = `q${i}`;
+        html += `
+            <div class="question-card bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-3xl p-10">
+                <div class="text-slate-700 dark:text-slate-200 text-lg leading-relaxed mb-8">${q.text}</div>
+                <div class="flex flex-col items-center">
+                    <input type="range" id="${id}" min="0" max="100" value="50" 
+                           oninput="updateValue(this, ${i})" class="w-full mb-4">
+                    <div class="flex justify-between w-full text-sm text-slate-400">
+                        <span>0% - Not at all</span>
+                        <span id="${id}-val" class="font-bold text-indigo-600 dark:text-indigo-400 text-2xl">50%</span>
+                        <span>100% - Very much</span>
+                    </div>
+                </div>
+            </div>`;
+    });
+
+    container.innerHTML = html;
+}
+
+function updateValue(slider, index) {
+    document.getElementById(slider.id + '-val').textContent = slider.value + '%';
+    userAnswers[index] = parseInt(slider.value);
+}
+
+function submitTest() {
+    document.getElementById('questions-container').classList.add('hidden');
+    document.querySelector('button[onclick="submitTest()"]').classList.add('hidden');
+    document.getElementById('results-screen').classList.remove('hidden');
+    showResults();
+}
+
+function calculateSocionics() {
+    let e = 0, i = 0, s = 0, n = 0, l = 0, et = 0, j = 0, p = 0;
+
+    questions.forEach((q, idx) => {
+        const score = userAnswers[idx];
+        if (q.dimension === "EI") {
+            if (q.direction === "E") e += score;
+            else i += (100 - score);
+        }
+        if (q.dimension === "SN") {
+            if (q.direction === "S") s += score;
+            else n += (100 - score);
+        }
+        if (q.dimension === "LE") {
+            if (q.direction === "L") l += score;
+            else et += (100 - score);
+        }
+        if (q.dimension === "JP") {
+            if (q.direction === "j") j += score;
+            else p += (100 - score);
+        }
+    });
+
+    const totalEI = e + i || 1;
+    const totalSN = s + n || 1;
+    const totalLE = l + et || 1;
+    const totalJP = j + p || 1;
+
+    const EI = Math.round((e / totalEI) * 100);
+    const SN = Math.round((s / totalSN) * 100);
+    const LE = Math.round((l / totalLE) * 100);
+    const JP = Math.round((j / totalJP) * 100);
+
+    const type = (e > i ? 'E' : 'I') + (s > n ? 'S' : 'N') + (l > et ? 'L' : 'E') + (j > p ? 'j' : 'p');
+
+    return { type, EI, SN, LE, JP };
+}
+
+function showResults() {
+    const result = calculateSocionics();
+
+    document.getElementById('socionics-type').textContent = result.type.toUpperCase();
+
+    // Update percentages
+    document.getElementById('ei-e').textContent = result.EI;
+    document.getElementById('ei-i').textContent = 100 - result.EI;
+    document.getElementById('sn-s').textContent = result.SN;
+    document.getElementById('sn-n').textContent = 100 - result.SN;
+    document.getElementById('le-l').textContent = result.LE;
+    document.getElementById('le-e').textContent = 100 - result.LE;
+    document.getElementById('jp-j').textContent = result.JP;
+    document.getElementById('jp-p').textContent = 100 - result.JP;
+
+    // Update bars
+    document.getElementById('ei-bar').innerHTML = `<div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500" style="width: ${result.EI}%"></div>`;
+    document.getElementById('sn-bar').innerHTML = `<div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500" style="width: ${result.SN}%"></div>`;
+    document.getElementById('le-bar').innerHTML = `<div class="h-full bg-gradient-to-r from-amber-500 to-orange-500" style="width: ${result.LE}%"></div>`;
+    document.getElementById('jp-bar').innerHTML = `<div class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500" style="width: ${result.JP}%"></div>`;
+}
+
+function copyResults() {
+    const result = calculateSocionics();
+    let text = `My Socionics Type: ${result.type.toUpperCase()}\n\n`;
+    text += `Extraversion: ${result.EI}% / Introversion: ${100 - result.EI}%\n`;
+    text += `Sensing: ${result.SN}% / Intuition: ${100 - result.SN}%\n`;
+    text += `Logic: ${result.LE}% / Ethics: ${100 - result.LE}%\n`;
+    text += `Rational: ${result.JP}% / Irrational: ${100 - result.JP}%\n`;
+    navigator.clipboard.writeText(text).then(() => alert("Results copied!"));
+}
+
+function saveAsImage() {
+    const resultsDiv = document.getElementById('results-screen');
+    html2canvas(resultsDiv, {scale: 2}).then(canvas => {
+        const a = document.createElement('a');
+        a.download = 'socionics-results.png';
+        a.href = canvas.toDataURL();
+        a.click();
+    });
+}
+
+function restartTest() {
+    location.reload();
+}
+
+// Initialize
+renderQuestions();
+</script>
+
+</body>
+</html>
